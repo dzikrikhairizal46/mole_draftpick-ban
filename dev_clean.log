@@ -1,0 +1,41 @@
+
+> nextjs_tailwind_shadcn_ts@0.1.0 dev
+> nodemon --exec "npx tsx server.ts" --watch server.ts --watch src --ext ts,tsx,js,jsx 2>&1 | tee dev.log
+
+[33m[nodemon] 3.1.10[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): server.ts src/**/*[39m
+[33m[nodemon] watching extensions: ts,tsx,js,jsx[39m
+[32m[nodemon] starting `npx tsx server.ts`[39m
+🚀 Starting server...
+📦 Preparing Next.js app...
+> Ready on http://localhost:8080
+> Socket.IO server running at ws://localhost:8080/api/socketio
+> Environment: Development
+ ○ Compiling /api/health ...
+ ✓ Compiled /api/health in 2.2s (363 modules)
+ GET /api/health 200 in 2369ms
+ ✓ Compiled /api/seed-demo in 321ms (369 modules)
+🌱 Seeding demo user...
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`email`, `main`.`users`.`name`, `main`.`users`.`image`, `main`.`users`.`password`, `main`.`users`.`role`, `main`.`users`.`level`, `main`.`users`.`experience`, `main`.`users`.`streak`, `main`.`users`.`lastActiveAt`, `main`.`users`.`createdAt`, `main`.`users`.`updatedAt` FROM `main`.`users` WHERE (`main`.`users`.`email` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`users` (`id`, `email`, `name`, `password`, `role`, `level`, `experience`, `streak`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`, `email` AS `email`, `name` AS `name`, `image` AS `image`, `password` AS `password`, `role` AS `role`, `level` AS `level`, `experience` AS `experience`, `streak` AS `streak`, `lastActiveAt` AS `lastActiveAt`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+✅ Created demo user: demo@example.com
+prisma:query INSERT INTO `main`.`achievements` (`id`, `title`, `description`, `icon`, `color`, `xpReward`, `condition`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`, `title` AS `title`, `description` AS `description`, `icon` AS `icon`, `color` AS `color`, `xpReward` AS `xpReward`, `condition` AS `condition`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+prisma:query INSERT INTO `main`.`achievements` (`id`, `title`, `description`, `icon`, `color`, `xpReward`, `condition`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`, `title` AS `title`, `description` AS `description`, `icon` AS `icon`, `color` AS `color`, `xpReward` AS `xpReward`, `condition` AS `condition`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+prisma:query INSERT INTO `main`.`achievements` (`id`, `title`, `description`, `icon`, `color`, `xpReward`, `condition`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`, `title` AS `title`, `description` AS `description`, `icon` AS `icon`, `color` AS `color`, `xpReward` AS `xpReward`, `condition` AS `condition`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+✅ Created achievements
+prisma:query BEGIN IMMEDIATE
+prisma:query INSERT INTO `main`.`user_achievements` (`id`, `userId`, `achievementId`, `unlockedAt`) VALUES (?,?,?,?), (?,?,?,?)
+prisma:query COMMIT
+✅ Created user achievements
+🎉 Database seeded successfully!
+ POST /api/seed-demo 200 in 841ms
+ ○ Compiling /api/user/progress ...
+ ✓ Compiled /api/user/progress in 1025ms (603 modules)
+ GET /api/user/progress 200 in 1177ms
+ ○ Compiling / ...
+ ✓ Compiled / in 4.3s (1247 modules)
+ HEAD / 200 in 4659ms
+ ✓ Compiled in 733ms (423 modules)
+ ✓ Compiled in 77ms (423 modules)
+ ✓ Compiled in 896ms (437 modules)
